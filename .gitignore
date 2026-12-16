@@ -1,5 +1,7 @@
+<<<<<<< HEAD
 target/
 !.mvn/wrapper/maven-wrapper.jar
+target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 .kotlin
@@ -37,3 +39,23 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Java ###
+*.class
+*.log
+*.ctxt
+.mtj.tmp/
+
+### Package Files ###
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+!.mvn/wrapper/maven-wrapper.jar
+
+### JVM ###
+hs_err_pid*
+replay_pid*
