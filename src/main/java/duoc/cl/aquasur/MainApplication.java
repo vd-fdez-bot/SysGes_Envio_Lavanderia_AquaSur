@@ -1,5 +1,4 @@
-
-package com.aquasur;
+package duoc.cl.aquasur;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -7,7 +6,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
-public class Main extends Application {
+public class MainApplication extends Application {
 
     @Override
     public void start(Stage stage) {
