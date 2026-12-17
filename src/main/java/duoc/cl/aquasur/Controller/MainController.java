@@ -5,9 +5,12 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.layout.StackPane;
 
 import java.io.IOException;
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.net.URL;
 
 public class MainController {
@@ -17,6 +20,11 @@ public class MainController {
 
     @FXML
     private Label lblTitulo;
+
+    @FXML
+    private void initialize() {
+        mostrarInicio();
+    }
 
     @FXML
     private void mostrarInicio() {
@@ -55,7 +63,8 @@ public class MainController {
             if (recurso == null) {
                 mostrarError(
                         "La interfaz " + archivo
-                                + " todavia no esta disponible.");
+                                + " todavia no esta disponible.",
+                        null);
                 return;
             }
 
@@ -69,26 +78,49 @@ public class MainController {
 
         } catch (IOException | RuntimeException e) {
 
-            mostrarError(
-                    "No se pudo cargar la interfaz:\n"
-                            + e.getMessage());
-
             e.printStackTrace();
+
+            Throwable causa = e;
+
+            while (causa.getCause() != null
+                    && causa.getCause() != causa) {
+                causa = causa.getCause();
+            }
+
+            mostrarError(
+                    causa.getClass().getSimpleName()
+                            + ": " + causa.getMessage(), e);
         }
     }
 
-    private void mostrarError(String mensaje) {
+    private void mostrarError(String mensaje, Throwable error) {
 
         Alert alerta = new Alert(Alert.AlertType.ERROR);
 
         alerta.setTitle("Sistema AquaSur");
         alerta.setHeaderText("Error al cargar el modulo");
         alerta.setContentText(mensaje);
-        alerta.showAndWait();
-    }
 
-    @FXML
-    private void initialize() {
-        mostrarInicio();
+        if (error != null) {
+
+            StringWriter texto = new StringWriter();
+            PrintWriter escritor = new PrintWriter(texto);
+
+            error.printStackTrace(escritor);
+
+            TextArea detalles = new TextArea(texto.toString());
+
+            detalles.setEditable(false);
+            detalles.setWrapText(true);
+            detalles.setPrefWidth(700);
+            detalles.setPrefHeight(350);
+
+            alerta.getDialogPane()
+                    .setExpandableContent(detalles);
+
+            alerta.getDialogPane().setExpanded(true);
+        }
+
+        alerta.showAndWait();
     }
 }
