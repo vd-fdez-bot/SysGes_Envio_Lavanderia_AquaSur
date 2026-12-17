@@ -1,16 +1,108 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
-
 <?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="duoc.cl.aquasur.Controller.MainController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.Region?>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="duoc.cl.aquasur.Controller.MainController"
+            prefWidth="1200"
+            prefHeight="750"
+            style="-fx-background-color: #f1f5f9;">
+
+    <left>
+        <VBox prefWidth="230"
+              spacing="15"
+              style="-fx-background-color: #164e63;">
+
+            <padding>
+                <Insets top="30" right="15"
+                        bottom="20" left="15"/>
+            </padding>
+
+            <Label text="AquaSur"
+                   style="-fx-font-size: 30px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
+
+            <Label text="Sistema de lavandería"
+                   style="-fx-text-fill: #bae6fd;
+                          -fx-font-size: 13px;"/>
+
+            <Region prefHeight="25"/>
+
+            <Button text="Inicio"
+                    onAction="#mostrarInicio"
+                    maxWidth="Infinity"
+                    prefHeight="45"
+                    style="-fx-background-color: #0e7490;
+                           -fx-text-fill: white;
+                           -fx-font-size: 15px;
+                           -fx-cursor: hand;"/>
+
+            <Button text="Clientes"
+                    onAction="#mostrarClientes"
+                    maxWidth="Infinity"
+                    prefHeight="45"
+                    style="-fx-background-color: #0e7490;
+                           -fx-text-fill: white;
+                           -fx-font-size: 15px;
+                           -fx-cursor: hand;"/>
+
+            <Button text="Órdenes de servicio"
+                    onAction="#mostrarOrdenes"
+                    maxWidth="Infinity"
+                    prefHeight="45"
+                    style="-fx-background-color: #0e7490;
+                           -fx-text-fill: white;
+                           -fx-font-size: 15px;
+                           -fx-cursor: hand;"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Label text="AquaSur | Versión 1.0"
+                   style="-fx-text-fill: #bae6fd;
+                          -fx-font-size: 12px;"/>
+
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="15">
+
+            <padding>
+                <Insets top="20" right="20"
+                        bottom="20" left="20"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT"
+                  prefHeight="60"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 8;">
+
+                <padding>
+                    <Insets left="20" right="20"/>
+                </padding>
+
+                <Label fx:id="lblTitulo"
+                       text="Inicio"
+                       style="-fx-font-size: 24px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #164e63;"/>
+
+            </HBox>
+
+            <StackPane fx:id="panelContenido"
+                       VBox.vgrow="ALWAYS"
+                       style="-fx-background-color: white;
+                              -fx-background-radius: 8;"/>
+
+        </VBox>
+    </center>
+
+</BorderPane>
