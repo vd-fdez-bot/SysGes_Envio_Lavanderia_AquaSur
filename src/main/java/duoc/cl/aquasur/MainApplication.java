@@ -1,21 +1,25 @@
+
 package duoc.cl.aquasur;
 
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class MainApplication extends Application {
 
     @Override
-    public void start(Stage stage) {
-        Label mensaje = new Label("Bienvenido a AquaSur");
+    public void start(Stage stage) throws IOException {
 
-        StackPane root = new StackPane(mensaje);
-        Scene scene = new Scene(root, 800, 500);
+        FXMLLoader fxmlLoader = new FXMLLoader(
+                MainApplication.class.getResource("main-view.fxml")
+        );
 
-        stage.setTitle("Sistema AquaSur");
+        Scene scene = new Scene(fxmlLoader.load(), 800, 500);
+
+        stage.setTitle("Sistema de Gestión AquaSur");
         stage.setScene(scene);
         stage.show();
     }
