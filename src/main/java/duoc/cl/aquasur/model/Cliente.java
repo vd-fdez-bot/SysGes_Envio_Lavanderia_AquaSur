@@ -2,14 +2,13 @@ package duoc.cl.aquasur.model;
 
 public class Cliente {
 
-    private String rut;
+    private final String rut;
     private String nombres;
     private String apellidos;
     private String telefono;
     private String correo;
 
-    public Cliente() {
-    }
+
 
     public Cliente(String rut, String nombres,
                    String apellidos, String telefono,
@@ -25,9 +24,6 @@ public class Cliente {
         return rut;
     }
 
-    public void setRut(String rut) {
-        this.rut = rut;
-    }
 
     public String getNombres() {
         return nombres;
