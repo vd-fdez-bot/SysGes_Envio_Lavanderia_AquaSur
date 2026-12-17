@@ -17,7 +17,14 @@ public class OrdenEnSeco extends OrdenServicio {
         setCategoria(categoria);
         setCantidad(cantidad);
     }
+    public OrdenEnSeco(int codigo, Cliente cliente,
+                       Modalidad modalidad,
+                       CategoriaPrenda categoria,
+                       int cantidad) {
 
+        this(codigo, cliente, LocalDate.now(),
+                modalidad, categoria, cantidad);
+    }
     @Override
     public double calcularSubtotal() {
 
@@ -36,6 +43,9 @@ public class OrdenEnSeco extends OrdenServicio {
     }
 
     public void setCategoria(CategoriaPrenda categoria) {
+
+        verificarModificable();
+
         if (categoria == null) {
             throw new IllegalArgumentException(
                     "Debe seleccionar una categoria");
@@ -49,6 +59,9 @@ public class OrdenEnSeco extends OrdenServicio {
     }
 
     public void setCantidad(int cantidad) {
+
+        verificarModificable();
+
         if (cantidad < 1) {
             throw new IllegalArgumentException(
                     "La cantidad debe ser mayor a cero");
