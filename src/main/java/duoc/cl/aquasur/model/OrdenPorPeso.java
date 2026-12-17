@@ -1,4 +1,4 @@
-package com.aquasur.model;
+package duoc.cl.aquasur.model;
 
 import java.time.LocalDate;
 
